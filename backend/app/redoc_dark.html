@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>To-Do API - ReDoc (Dark)</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #1e1e1e;
+        color: #dcdcdc;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      }
+      redoc {
+        display: block;
+        height: 100vh;
+      }
+      .api-title {
+        color: #fff !important;
+      }
+      .api-version {
+        color: #ccc !important;
+      }
+      .menu-content {
+        background-color: #2d2d30 !important;
+      }
+      .menu-content a {
+        color: #dcdcdc !important;
+      }
+      .menu-content a:hover {
+        background-color: #3e3e42 !important;
+      }
+      .api-content {
+        background-color: #1e1e1e !important;
+        color: #dcdcdc !important;
+      }
+      .code {
+        background-color: #2d2d30 !important;
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .info h1 {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .info h2 {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .info h3 {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .info h4 {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .info h5 {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .info h6 {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .info p {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .info a {
+        color: #4daafc !important;
+      }
+      .swagger-ui .btn {
+        background-color: #007acc !important;
+        color: #ffffff !important;
+      }
+      .swagger-ui .btn:hover {
+        background-color: #005a99 !important;
+      }
+      .swagger-ui .topbar {
+        background-color: #2d2d30 !important;
+      }
+      .swagger-ui .topbar .download-url-wrapper {
+        background-color: #2d2d30 !important;
+      }
+      .swagger-ui .wrapper {
+        background-color: #1e1e1e !important;
+      }
+      .swagger-ui .model-title {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .parameter__name {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .parameter__type {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .opblock-tag {
+        background-color: #2d2d30 !important;
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .opblock {
+        background-color: #2d2d30 !important;
+        border-color: #404040 !important;
+      }
+      .swagger-ui .opblock-summary {
+        background-color: #2d2d30 !important;
+        border-color: #404040 !important;
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .opblock-description {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui pre {
+        background-color: #2d2d30 !important;
+        color: #dcdcdc !important;
+        border-color: #404040 !important;
+      }
+      .swagger-ui .responses-table .response-col_status {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .responses-table .response-col_description .markdown {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .responses-table .response-col_links {
+        color: #dcdcdc !important;
+      }
+      .swagger-ui .response-control-media-type {
+        background-color: #2d2d30 !important;
+      }
+      .swagger-ui .response-control-media-type__accept-header {
+        color: #dcdcdc !important;
+        background-color: #2d2d30 !important;
+        border-color: #404040 !important;
+      }
+      .swagger-ui table {
+        background-color: #2d2d30 !important;
+      }
+      .swagger-ui .response-controls {
+        background-color: #2d2d30 !important;
+      }
+      .swagger-ui .response-controls .btn-group {
+        background-color: #2d2d30 !important;
+      }
+      .swagger-ui .response-controls .btn-group .btn {
+        background-color: #007acc !important;
+      }
+      .swagger-ui .response-controls .btn-group .btn:hover {
+        background-color: #005a99 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <redoc spec-url="{{ spec_url }}" theme='{
+      "colors": {
+        "primary": {
+          "main": "#4daafc"
+        },
+        "secondary": {
+          "main": "#4daafc"
+        },
+        "text": {
+          "primary": "#dcdcdc",
+          "secondary": "#dcdcdc",
+          "tertiary": "#dcdcdc"
+        },
+        "background": {
+          "paper": "#2d2d30",
+          "default": "#1e1e1e"
+        },
+        "border": {
+          "dark": "#404040",
+          "light": "#404040"
+        },
+        "http": {
+          "get": "#4CAF50",
+          "post": "#2196F3",
+          "put": "#FF9800",
+          "patch": "#FFC107",
+          "delete": "#F44336",
+          "default": "#9E9E9E"
+        }
+      },
+      "typography": {
+        "fontSize": "14px",
+        "fontFamily": "Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace",
+        "fontWeightRegular": "400",
+        "fontWeightBold": "600",
+        "fontWeightLight": "300",
+        "color": "#dcdcdc"
+      },
+      "spacing": {
+        "unit": 5
+      },
+      "schemaExpansionDepth": 3
+    }'></redoc>
+    <script src="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"></script>
+  </body>
+</html>

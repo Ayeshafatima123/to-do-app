@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI To-Do App - API Documentation</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .api-docs {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .endpoint {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+        .method {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .get { background-color: #28a745; }
+        .post { background-color: #007bff; }
+        .put { background-color: #ffc107; color: #212529; }
+        .delete { background-color: #dc3545; }
+        .url { font-family: monospace; }
+        .example {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .example-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="api-docs">
+        <h1>FastAPI To-Do App - API Documentation</h1>
+        
+        <p>This application uses a FastAPI backend for all to-do operations. Below are the available API endpoints:</p>
+        
+        <div class="endpoint">
+            <span class="method get">GET</span>
+            <span class="url">/</span>
+            <div>Returns a welcome message</div>
+            
+            <div class="example">
+                <div class="example-title">Example Request:</div>
+                <code>GET http://localhost:8000/</code>
+            </div>
+            <div class="example">
+                <div class="example-title">Example Response:</div>
+                <code>{"message": "Welcome to the To-Do API"}</code>
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method get">GET</span>
+            <span class="url">/tasks</span>
+            <div>Get all tasks, with optional filtering by completion status</div>
+            <div><strong>Query Parameters:</strong> <code>completed</code> (true/false)</div>
+            
+            <div class="example">
+                <div class="example-title">Example Request:</div>
+                <code>GET http://localhost:8000/tasks</code>
+            </div>
+            <div class="example">
+                <div class="example-title">Example Request (filter by completion):</div>
+                <code>GET http://localhost:8000/tasks?completed=true</code>
+            </div>
+            <div class="example">
+                <div class="example-title">Example Response:</div>
+                <pre><code>[
+  {
+    "id": "string",
+    "description": "string",
+    "completed": true,
+    "created_at": "2023-12-15T00:00:00"
+  }
+]</code></pre>
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method post">POST</span>
+            <span class="url">/tasks</span>
+            <div>Create a new task</div>
+            
+            <div class="example">
+                <div class="example-title">Example Request:</div>
+                <pre><code>POST http://localhost:8000/tasks
+{
+  "description": "New task description"
+}</code></pre>
+            </div>
+            <div class="example">
+                <div class="example-title">Example Response:</div>
+                <pre><code>{
+  "id": "string",
+  "description": "New task description",
+  "completed": false,
+  "created_at": "2023-12-15T00:00:00"
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method get">GET</span>
+            <span class="url">/tasks/{task_id}</span>
+            <div>Get a specific task by ID</div>
+            
+            <div class="example">
+                <div class="example-title">Example Request:</div>
+                <code>GET http://localhost:8000/tasks/123e4567-e89b-12d3-a456-426614174000</code>
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method put">PUT</span>
+            <span class="url">/tasks/{task_id}</span>
+            <div>Update an existing task</div>
+            
+            <div class="example">
+                <div class="example-title">Example Request:</div>
+                <pre><code>PUT http://localhost:8000/tasks/123e4567-e89b-12d3-a456-426614174000
+{
+  "description": "Updated task description",
+  "completed": true
+}</code></pre>
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method delete">DELETE</span>
+            <span class="url">/tasks/{task_id}</span>
+            <div>Delete a specific task by ID</div>
+            
+            <div class="example">
+                <div class="example-title">Example Request:</div>
+                <code>DELETE http://localhost:8000/tasks/123e4567-e89b-12d3-a456-426614174000</code>
+            </div>
+            <div class="example">
+                <div class="example-title">Example Response:</div>
+                <code>{"message": "Task deleted successfully"}</code>
+            </div>
+        </div>
+        
+        <div class="endpoint">
+            <span class="method delete">DELETE</span>
+            <span class="url">/tasks</span>
+            <div>Delete all tasks (useful for testing)</div>
+        </div>
+        
+        <h2>Running the Application</h2>
+        <ol>
+            <li>Start the FastAPI backend: <code>uv run run_server.py</code> (from the backend directory)</li>
+            <li>Start the frontend server: <code>python serve_frontend.py</code> (from the frontend directory)</li>
+            <li>Open your browser to: <a href="http://localhost:8080">http://localhost:8080</a></li>
+        </ol>
+        
+        <p><strong>Note:</strong> The frontend expects the backend API to be running at <code>http://localhost:8000</code>.</p>
+    </div>
+</body>
+</html>
